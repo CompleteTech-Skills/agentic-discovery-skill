@@ -1,0 +1,147 @@
+{
+ "config_sha256": "06c33ba1e49aafdf8cd56813a9b1ac3c193bba6dc7d026f9adc9e6a12b142214",
+ "evidence": {
+  "config_sha256": "06c33ba1e49aafdf8cd56813a9b1ac3c193bba6dc7d026f9adc9e6a12b142214",
+  "inputs": {
+   "description": "Create branded CompleteTech LLC discovery and scoping PDFs (intake, workflow maps, readiness, requirements briefs) for agentic development.",
+   "icon_sha256": "742c56f71c72139ef6e29be713382297f3f031cc28bd0b4eb3568bc5d4fbf759",
+   "language": "Python",
+   "license": "MIT",
+   "override_sha256": null,
+   "owner": "CompleteTech-Skills",
+   "repo": "agentic-discovery-skill",
+   "topics": [
+    "agentic-development",
+    "agentic-workflows",
+    "claude-skill",
+    "codex-skill",
+    "completetech",
+    "discovery",
+    "pdf-generator",
+    "scoping"
+   ],
+   "type": "agent-skills",
+   "visibility": "public"
+  },
+  "missing": [],
+  "outputs": {
+   "README.md": {
+    "sha256": "4b57072da158849a35137f9f5a8ca8c6418fb30b5363a232a5fee5a865b9c35f"
+   },
+   "assets/examples/example.webp": {
+    "sha256": "ca34208f047718697106fb70fa3e23efb903ebd2be43bf8fc783a51caa1b90f9"
+   },
+   "docs/images/banner.png": {
+    "sha256": "a805f42d2b02d642ab2ccce30163c423b40dc554ae67624ac8895a00b775fe9b"
+   },
+   "docs/images/card.svg": {
+    "sha256": "f5db17b2f4cb24273092a6401e6669f93cd0fd0918a3e199d57b5eb3d2d2e44e"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "fingerprint": "52a78710dbc4114dc157acb41d9024840729dfb04c5f41d38a346fffc236edbc",
+ "inputs": {
+  "description": "Create branded CompleteTech LLC discovery and scoping PDFs (intake, workflow maps, readiness, requirements briefs) for agentic development.",
+  "icon_sha256": "742c56f71c72139ef6e29be713382297f3f031cc28bd0b4eb3568bc5d4fbf759",
+  "language": "Python",
+  "license": "MIT",
+  "override_sha256": null,
+  "owner": "CompleteTech-Skills",
+  "repo": "agentic-discovery-skill",
+  "topics": [
+   "agentic-development",
+   "agentic-workflows",
+   "claude-skill",
+   "codex-skill",
+   "completetech",
+   "discovery",
+   "pdf-generator",
+   "scoping"
+  ],
+  "type": "agent-skills",
+  "visibility": "public"
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 63912,
+   "chips": [
+    {
+     "box": [
+      520,
+      238.7,
+      96.1,
+      38
+     ],
+     "kind": "key",
+     "source": "cli",
+     "text": "Python"
+    },
+    {
+     "box": [
+      628.1,
+      238.7,
+      80.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "Tests"
+    },
+    {
+     "box": [
+      720.2,
+      238.7,
+      147.3,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "CI workflows"
+    }
+   ],
+   "fingerprint": "52a78710dbc4114dc157acb41d9024840729dfb04c5f41d38a346fffc236edbc",
+   "icon_source": "cli",
+   "px": [
+    1280,
+    360
+   ],
+   "repository_id": 1248476323,
+   "scale": 1,
+   "sha256": "a805f42d2b02d642ab2ccce30163c423b40dc554ae67624ac8895a00b775fe9b"
+  },
+  "card.svg": {
+   "bytes": 29939,
+   "fingerprint": "52a78710dbc4114dc157acb41d9024840729dfb04c5f41d38a346fffc236edbc",
+   "repository_id": 1248476323,
+   "sha256": "f5db17b2f4cb24273092a6401e6669f93cd0fd0918a3e199d57b5eb3d2d2e44e"
+  }
+ },
+ "provenance": {
+  "fingerprint": "52a78710dbc4114dc157acb41d9024840729dfb04c5f41d38a346fffc236edbc",
+  "first_run_at": "2026-12-01T07:47:32Z",
+  "last_changed_at": "2026-12-01T07:47:32Z",
+  "last_run_at": "2026-12-01T07:47:32Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 1,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "assets/examples/example.webp",
+   "docs/images/banner.png",
+   "docs/images/card.svg"
+  ],
+  "target": {
+   "id": "CompleteTech-Skills/agentic-discovery-skill",
+   "kind": "repo"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
