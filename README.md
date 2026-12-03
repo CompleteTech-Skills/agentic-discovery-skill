@@ -99,7 +99,7 @@ Rendered artifacts are drafts. Replace placeholders with verified client, workfl
 
 ## Example
 
-![Requirements Brief — Proposal / SOW Handoff preview](assets/examples/example.webp)
+![Requirements Brief — Proposal / SOW Handoff preview](assets/examples/example.png)
 
 Example files: [Markdown](assets/examples/example.md) · [PDF](assets/examples/example.pdf) · [DOCX](assets/examples/example.docx).
 
