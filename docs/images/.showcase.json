@@ -1,0 +1,151 @@
+{
+ "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+ "evidence": {
+  "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+  "inputs": {
+   "description": "Create branded CompleteTech LLC discovery and scoping PDFs (intake, workflow maps, readiness, requirements briefs) for agentic development.",
+   "icon_sha256": "8d37fae382efb16e3cb327298f4fd02b88b693d6d1f9cf1a81bcfb9d051e99a7",
+   "language": "Python",
+   "license": "MIT",
+   "override_sha256": "28d89104f2f13323dbf9de16103547a5d6de5ea9ce54c775e98cb7f1b750992d",
+   "owner": "CompleteTech-Skills",
+   "repo": "agentic-discovery-skill",
+   "topics": [
+    "agent-skills",
+    "agentic-ai",
+    "agentic-development",
+    "agentic-workflows",
+    "claude-skill",
+    "codex-skill",
+    "completetech",
+    "discovery",
+    "pdf-generator",
+    "scoping"
+   ],
+   "type": "agent-skills",
+   "visibility": "public"
+  },
+  "missing": [],
+  "outputs": {
+   "README.md": {
+    "sha256": "76781153ec21762326d090abd296794d0d4bc7e71294663fbfcfe117776575ef"
+   },
+   "assets/examples/example.png": {
+    "sha256": "ebde521faec8e477edd3c2ce7990f594db650cfcb7b6b10e15fd855b5ab1f7f7"
+   },
+   "docs/images/banner.png": {
+    "sha256": "f56c3c650451059a911c77443e16620969a8031adc575de0148ecbfcd954c177"
+   },
+   "docs/images/card.svg": {
+    "sha256": "7a5d8b1cf31d50476352c46802208062b7fdf75208c516eca74518a5c04ca0e0"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "fingerprint": "4e151cec1bdb61f8f88073f882475848699f5c0572d02d96505a50080733edcf",
+ "inputs": {
+  "description": "Create branded CompleteTech LLC discovery and scoping PDFs (intake, workflow maps, readiness, requirements briefs) for agentic development.",
+  "icon_sha256": "8d37fae382efb16e3cb327298f4fd02b88b693d6d1f9cf1a81bcfb9d051e99a7",
+  "language": "Python",
+  "license": "MIT",
+  "override_sha256": "28d89104f2f13323dbf9de16103547a5d6de5ea9ce54c775e98cb7f1b750992d",
+  "owner": "CompleteTech-Skills",
+  "repo": "agentic-discovery-skill",
+  "topics": [
+   "agent-skills",
+   "agentic-ai",
+   "agentic-development",
+   "agentic-workflows",
+   "claude-skill",
+   "codex-skill",
+   "completetech",
+   "discovery",
+   "pdf-generator",
+   "scoping"
+  ],
+  "type": "agent-skills",
+  "visibility": "public"
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 147830,
+   "chips": [
+    {
+     "box": [
+      520,
+      239.4,
+      170.0,
+      38
+     ],
+     "kind": "attr",
+     "source": "topics",
+     "text": "Claude · Codex"
+    },
+    {
+     "box": [
+      702.0,
+      239.4,
+      96.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "meta",
+     "text": "Python"
+    },
+    {
+     "box": [
+      810.1,
+      239.4,
+      63.6,
+      38
+     ],
+     "kind": "attr",
+     "source": "license",
+     "text": "MIT"
+    }
+   ],
+   "fingerprint": "4e151cec1bdb61f8f88073f882475848699f5c0572d02d96505a50080733edcf",
+   "icon_source": "repo",
+   "px": [
+    2560,
+    720
+   ],
+   "repository_id": 1248476323,
+   "scale": 2,
+   "sha256": "f56c3c650451059a911c77443e16620969a8031adc575de0148ecbfcd954c177"
+  },
+  "card.svg": {
+   "bytes": 32027,
+   "fingerprint": "4e151cec1bdb61f8f88073f882475848699f5c0572d02d96505a50080733edcf",
+   "repository_id": 1248476323,
+   "sha256": "7a5d8b1cf31d50476352c46802208062b7fdf75208c516eca74518a5c04ca0e0"
+  }
+ },
+ "provenance": {
+  "fingerprint": "4e151cec1bdb61f8f88073f882475848699f5c0572d02d96505a50080733edcf",
+  "first_run_at": "2026-12-28T22:56:41Z",
+  "last_changed_at": "2026-12-28T22:56:41Z",
+  "last_run_at": "2026-12-28T22:56:41Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 1,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "assets/examples/example.png",
+   "docs/images/banner.png",
+   "docs/images/card.svg"
+  ],
+  "target": {
+   "id": "CompleteTech-Skills/agentic-discovery-skill",
+   "kind": "repo"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
