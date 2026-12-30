@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SKIP_DIRS = {".git", ".venv", "venv", "env", "ENV", "__pycache__", ".mypy_cache", ".pytest_cache", ".ruff_cache"}
 URL_SAFE_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$")
+CANONICAL_GITHUB_OWNER = "CompleteTech-Skills"
 BINARY_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".ico", ".pdf", ".docx", ".ttf", ".otf", ".woff", ".woff2"}
 TEXT_SUFFIXES = {
     "", ".css", ".cfg", ".csv", ".gitignore", ".gitattributes", ".html", ".ini", ".j2", ".js", ".json",
@@ -248,6 +249,11 @@ def assert_dependency(openclaw: dict[str, Any], package: str) -> None:
         raise RuntimeError(f"metadata.openclaw.install must declare {package}")
 
 
+def expected_homepage(skill_name: str) -> str:
+    """Return the canonical HTTPS GitHub repository URL for a skill."""
+    return f"https://github.com/{CANONICAL_GITHUB_OWNER}/{skill_name}"
+
+
 def package_name(spec: str) -> str:
     return re.split(r"[<>=!~]", spec, 1)[0].strip().lower()
 
@@ -268,8 +274,9 @@ def validate_clawhub_bundle() -> None:
     if openclaw.get("skillKey") != name:
         raise RuntimeError("metadata.openclaw.skillKey must match name")
     homepage = openclaw.get("homepage")
-    if not homepage or not str(homepage).startswith("https://github.com/CompleteTech-LLC/"):
-        raise RuntimeError("metadata.openclaw.homepage must point to the CompleteTech GitHub repo")
+    canonical_homepage = expected_homepage(str(name))
+    if not isinstance(homepage, str) or homepage != canonical_homepage:
+        raise RuntimeError(f"metadata.openclaw.homepage must equal {canonical_homepage}")
     requires = openclaw.get("requires") or {}
     bins = requires.get("bins") or []
     if list(ROOT.glob("*.py")) or list((ROOT / "scripts").glob("*.py")):
