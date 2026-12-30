@@ -1,5 +1,5 @@
 {
- "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+ "config_sha256": "49c38d02734507c6293afc1c3f4fec704969d03c9bd1df4b1661dd924e1b857a",
  "evidence": {
   "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
   "inputs": {
@@ -44,13 +44,13 @@
   "scope": "recorded-outputs",
   "version": 1
  },
- "fingerprint": "4e151cec1bdb61f8f88073f882475848699f5c0572d02d96505a50080733edcf",
+ "fingerprint": "f9adf912396c7a3a36462dbcf6d5866c79f388c877aa5e5d16ec7a1ff005a941",
  "inputs": {
   "description": "Create branded CompleteTech LLC discovery and scoping PDFs (intake, workflow maps, readiness, requirements briefs) for agentic development.",
   "icon_sha256": "8d37fae382efb16e3cb327298f4fd02b88b693d6d1f9cf1a81bcfb9d051e99a7",
   "language": "Python",
   "license": "MIT",
-  "override_sha256": "28d89104f2f13323dbf9de16103547a5d6de5ea9ce54c775e98cb7f1b750992d",
+  "override_sha256": "80e594d4e4d428a6694c2a09984c20f9ca8de989d225169ccdaa9353d52c84b5",
   "owner": "CompleteTech-Skills",
   "repo": "agentic-discovery-skill",
   "topics": [
@@ -70,43 +70,54 @@
  },
  "outputs": {
   "banner.png": {
-   "bytes": 147830,
+   "bytes": 151816,
    "chips": [
     {
      "box": [
       520,
       239.4,
-      170.0,
+      148.1,
       38
      ],
-     "kind": "attr",
-     "source": "topics",
-     "text": "Claude · Codex"
+     "kind": "key",
+     "source": "override",
+     "text": "Branded PDF"
     },
     {
      "box": [
-      702.0,
+      680.1,
       239.4,
-      96.1,
+      111.2,
       38
      ],
      "kind": "attr",
-     "source": "meta",
-     "text": "Python"
+     "source": "override",
+     "text": "Python 3"
     },
     {
      "box": [
-      810.1,
+      803.3,
       239.4,
-      63.6,
+      123.3,
       38
      ],
      "kind": "attr",
-     "source": "license",
-     "text": "MIT"
+     "source": "override",
+     "text": "Local only"
+    },
+    {
+     "box": [
+      938.6,
+      239.4,
+      59.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "override",
+     "text": "CLI"
     }
    ],
-   "fingerprint": "4e151cec1bdb61f8f88073f882475848699f5c0572d02d96505a50080733edcf",
+   "fingerprint": "f9adf912396c7a3a36462dbcf6d5866c79f388c877aa5e5d16ec7a1ff005a941",
    "icon_source": "repo",
    "px": [
     2560,
@@ -114,7 +125,7 @@
    ],
    "repository_id": 1248476323,
    "scale": 2,
-   "sha256": "f56c3c650451059a911c77443e16620969a8031adc575de0148ecbfcd954c177"
+   "sha256": "2c5e252edb9c23d3b6485f1b341fb7fd6a93c56b9a19442720e1fd860051d782"
   },
   "card.svg": {
    "bytes": 32027,
