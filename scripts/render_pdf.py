@@ -190,6 +190,11 @@ def inline_markup(text: str) -> str:
     return esc
 
 
+def subtitle_markup(text: str) -> str:
+    esc = html.escape(text, quote=False)
+    return re.sub(r"&lt;b&gt;(.*?)&lt;/b&gt;", r"<b>\1</b>", esc, flags=re.DOTALL)
+
+
 def color_to_hex(c: colors.Color) -> str:
     return "#%02X%02X%02X" % (int(round(c.red * 255)), int(round(c.green * 255)), int(round(c.blue * 255)))
 
@@ -453,16 +458,16 @@ def cover_flowables(cfg, styles, available, pal) -> List[Any]:
     story.append(logo)
     story.append(Spacer(1, 0.35 * inch))
     if cfg["eyebrow"]:
-        story.append(Paragraph(cfg["eyebrow"].upper(), styles["CoverEyebrow"]))
+        story.append(Paragraph(html.escape(cfg["eyebrow"].upper(), quote=False), styles["CoverEyebrow"]))
     if cfg["doc_type"]:
-        story.append(Paragraph(cfg["doc_type"].upper(), styles["CoverDocType"]))
-    story.append(Paragraph(cfg["title"], styles["CoverTitle"]))
+        story.append(Paragraph(html.escape(cfg["doc_type"].upper(), quote=False), styles["CoverDocType"]))
+    story.append(Paragraph(html.escape(cfg["title"], quote=False), styles["CoverTitle"]))
     if cfg["subtitle"]:
-        story.append(Paragraph(cfg["subtitle"], styles["CoverSubtitle"]))
+        story.append(Paragraph(subtitle_markup(cfg["subtitle"]), styles["CoverSubtitle"]))
     story.append(Spacer(1, 0.55 * inch))
 
     def field(label, value):
-        return [Paragraph(label.upper(), styles["CoverFieldLabel"]),
+        return [Paragraph(html.escape(label.upper(), quote=False), styles["CoverFieldLabel"]),
                 Paragraph(html.escape(value or "TBD"), styles["CoverFieldValue"])]
 
     meta = cfg["meta"][:3]
@@ -480,7 +485,7 @@ def cover_flowables(cfg, styles, available, pal) -> List[Any]:
         story.append(chip)
     story.append(Spacer(1, 0.7 * inch))
     if cfg["disclaimer"]:
-        story.append(Paragraph(cfg["disclaimer"], styles["CoverDisclaimer"]))
+        story.append(Paragraph(html.escape(cfg["disclaimer"], quote=False), styles["CoverDisclaimer"]))
     story.append(PageBreak())
     return story
 
