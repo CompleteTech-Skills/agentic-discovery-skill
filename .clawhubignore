@@ -27,6 +27,8 @@ venv/
 env/
 ENV/
 
+# Protective exclusions: keep local environment files, secrets, and
+# machine-specific overrides out of ClawHub bundles and quality parsing.
 .env
 .env.*
 !.env.example
