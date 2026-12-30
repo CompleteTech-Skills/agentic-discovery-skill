@@ -31,12 +31,26 @@ TEXT_SUFFIXES = {
     ".md", ".mmd", ".ps1", ".py", ".sh", ".svg", ".toml", ".txt", ".yaml", ".yml",
 }
 SPECIAL_TEXT_FILES = {"LICENSE", "README", "SKILL.md", "QUALITY.md", "CLAW_HUB_PUBLISHING.md", ".clawhubignore"}
+# Protective exclusions: keep local environment files, secret configs, and
+# machine-specific overrides out of ClawHub bundles and quality parsing.
+SENSITIVE_CONFIG_PATTERNS = (".env", ".env.*", "secrets.json", "*_secret.ini", "*_local.ini")
+REQUIRED_CLAWHUBIGNORE_PATTERNS = (
+    "*.png", "*.pdf", "*.docx", "*.ttf", "preview/", "output/",
+    *SENSITIVE_CONFIG_PATTERNS,
+    "*.tmp",
+)
 DEFAULT_CLAWHUBIGNORE_PATTERNS = [
     "*.png", "*.jpg", "*.jpeg", "*.gif", "*.ico", "*.pdf", "*.docx", "*.ipynb", "*.ttf", "*.otf", "*.woff", "*.woff2",
     "preview/", "output/", "__pycache__/", "*.py[cod]", "*$py.class", ".mypy_cache/", ".pytest_cache/", ".ruff_cache/",
-    ".venv/", "venv/", "env/", "ENV/", ".env", ".env.*", "secrets.json", "*_secret.ini", "*_local.ini", "*.tmp",
-    ".DS_Store", "Thumbs.db", "desktop.ini",
+    ".venv/", "venv/", "env/", "ENV/",
+    *SENSITIVE_CONFIG_PATTERNS,
+    "*.tmp", ".DS_Store", "Thumbs.db", "desktop.ini",
 ]
+
+
+def is_sensitive_config(rel: str | Path) -> bool:
+    """Return True when a relative path matches a protective local-config exclusion."""
+    return ignored(Path(rel).as_posix(), list(SENSITIVE_CONFIG_PATTERNS))
 
 
 def iter_files(*suffixes: str) -> list[Path]:
@@ -73,15 +87,22 @@ def compile_python() -> None:
 
 
 def parse_structured_files() -> None:
-    yaml_files = iter_files(".yaml", ".yml")
+    def structured_files(*suffixes: str) -> list[Path]:
+        return [
+            path
+            for path in iter_files(*suffixes)
+            if not is_sensitive_config(path.relative_to(ROOT))
+        ]
+
+    yaml_files = structured_files(".yaml", ".yml")
     yaml_module = cast(Any, yaml)
     if yaml_files and yaml_module is None:
         raise RuntimeError("PyYAML is required to parse YAML files")
     for path in yaml_files:
         yaml_module.safe_load(path.read_text(encoding="utf-8"))
-    for path in iter_files(".json"):
+    for path in structured_files(".json"):
         json.loads(path.read_text(encoding="utf-8"))
-    for path in iter_files(".ini"):
+    for path in structured_files(".ini"):
         parser = configparser.RawConfigParser()
         with path.open(encoding="utf-8") as handle:
             parser.read_file(handle)
@@ -263,7 +284,7 @@ def validate_clawhub_bundle() -> None:
         assert_dependency(openclaw, "pyyaml")
 
     patterns = ignore_patterns()
-    for required_pattern in ["*.png", "*.pdf", "*.docx", "*.ttf", "preview/", "output/", ".env", "*.tmp"]:
+    for required_pattern in REQUIRED_CLAWHUBIGNORE_PATTERNS:
         if required_pattern not in patterns:
             raise RuntimeError(f".clawhubignore missing required pattern: {required_pattern}")
     candidate_files = publish_candidate_files(patterns)
