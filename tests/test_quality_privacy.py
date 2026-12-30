@@ -23,7 +23,7 @@ version: 1.0.0
 metadata:
   openclaw:
     skillKey: demo-skill
-    homepage: https://github.com/CompleteTech-LLC/demo-skill
+    homepage: https://github.com/CompleteTech-Skills/demo-skill
     requires:
       bins:
         - python3
