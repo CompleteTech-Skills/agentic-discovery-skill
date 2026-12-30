@@ -36,13 +36,14 @@ Part of the CompleteTech LLC agentic services skill library. This skill turns ea
 ## OpenClaw / ClawHub Metadata
 
 - Skill key: `agentic-discovery-skill`
-- Version-ready metadata: `1.0.3`
+- Version: `1.0.3`
 - Homepage: https://github.com/CompleteTech-Skills/agentic-discovery-skill
 - README: https://github.com/CompleteTech-Skills/agentic-discovery-skill#readme
 - Runtime binaries: `python3`
 - Python packages: `reportlab==4.5.1`, `pyyaml==6.0.3` (optional PNG preview: `pypdfium2==5.8.0`, `pillow==13.0.0`)
 - Intended registry/discovery tags: `latest`, `completetech`, `codex-skill`, `agentic-development`, `agentic-workflows`, `discovery`, `scoping`, `requirements`, `pdf`, `pdf-generator`
-- License: repository code, templates, and documentation use MIT; published by CompleteTech on ClawHub.
+- ClawHub: the repository is prepared for ClawHub publishing. Publishing needs explicit approval (see `CLAW_HUB_PUBLISHING.md`).
+- License: code, templates, and documentation use MIT (see `LICENSE`). ClawHub publishes the text bundle under MIT-0 (see `CLAW_HUB_PUBLISHING.md`).
 - Brand assets: CompleteTech LLC names, logos, seals, and brand assets are reserved; see `BRAND_ASSETS.md`.
 
 ## Workflow Diagram
@@ -77,17 +78,25 @@ flowchart LR
 ## Contents
 
 - `SKILL.md` - operating instructions and artifact-selection guide.
+- `ONBOARDING.md` - installation, first-run, and troubleshooting steps.
 - `references/discovery-catalog.md` - reusable discovery/scoping artifact templates.
 - `references/use-case-decision-table.md` - quick guide for choosing the right artifact.
 - `references/discovery-lifecycle.md` - flow from qualification through proposal handoff.
 - `references/discovery-positioning.md` - CompleteTech LLC discovery language and guardrails.
 - `scripts/render_discovery.py` - deterministic template listing and rendering helper.
 - `scripts/render_pdf.py` - branded CompleteTech PDF generator (Markdown -> PDF + optional PNG preview).
-- `requirements.txt` - Python dependencies for branded PDF rendering.
+- `scripts/validate_package.py` - read-only, standard-library check of a full checkout.
+- `scripts/validate_quality.py` - lint, parser, diagram, smoke-test, and ClawHub bundle gates (see `QUALITY.md`).
+- `tests/test_package_contract.py` - synthetic regression tests for the package validator.
+- `references/template-index.json` - template IDs and metadata used by the renderer.
+- `assets/diagrams/workflow.mmd` - workflow source diagram.
+- `assets/examples/` - example Markdown, PDF, DOCX, and PNG files.
+- `requirements.txt` - pinned Python dependencies for PDF rendering and optional PNG previews.
 
 ## Quick Start
 
 ```bash
+pip install -r requirements.txt
 python3 scripts/render_discovery.py --list
 python3 scripts/render_discovery.py \
   --template client-intake-questionnaire \
@@ -95,11 +104,13 @@ python3 scripts/render_discovery.py \
   --var workflow="support triage"
 ```
 
-Rendered artifacts are drafts. Replace placeholders with verified client, workflow, systems, approval, risk, and success criteria details before use.
+`reportlab` is required for PDF output; `pypdfium2` and `pillow` are only needed for a PNG preview. Each render prints the Markdown. Unless you pass `--no-pdf`, it also writes a PDF to `output/<template>.pdf`, or to the path given with `--out`. Without `reportlab`, the PDF step is skipped with a message, and the Markdown is still printed. For a full checkout with a virtual environment, see `ONBOARDING.md`.
+
+Rendered artifacts are drafts. Replace placeholders with verified client, workflow, systems, approval, risk, and success criteria details before use. Use `--var key=value` to fill template fields. All options are listed under [Inputs](#inputs).
 
 ## Example
 
-![Requirements Brief — Proposal / SOW Handoff preview](assets/examples/example.png)
+[Requirements Brief — Proposal / SOW Handoff preview (PNG)](assets/examples/example.png)
 
 Example files: [Markdown](assets/examples/example.md) · [PDF](assets/examples/example.pdf) · [DOCX](assets/examples/example.docx).
 
@@ -110,7 +121,7 @@ Example files: [Markdown](assets/examples/example.md) · [PDF](assets/examples/e
 - Gates: human approval before any customer-facing send, escalation, or refund suggestion.
 - Downstream: proposal can scope an 8-week pilot once data boundaries and excluded uses are confirmed.
 
-Generate it in one command (branded PDF + Markdown, like the contract skill):
+Generate it in one command (branded PDF + Markdown, like the contract skill). This overwrites the committed example files:
 
 ```bash
 pip install -r requirements.txt
@@ -121,15 +132,49 @@ python3 scripts/render_discovery.py --template requirements-brief-for-proposal-s
   --subtitle "Prepared for <b>Northwind Trading Co.</b>" --meta "DOCUMENT NO.=DISC-2026-0117" --meta "DATE=2026-05-15"
 ```
 
-The committed `example.{md,pdf,png}` use curated, realistic demonstration data for the Northwind Trading Co. support-triage pilot; pass `--var key=value` to fill template placeholders with your own facts.
+The committed `example.{md,pdf,png}` and DOCX use curated, realistic demonstration data for the Northwind Trading Co. support-triage pilot. The data is illustrative, not evidence of a real engagement. Pass `--var key=value` to fill template placeholders with your own facts.
+
+## Inputs
+
+`scripts/render_discovery.py` takes these options:
+
+| Option | What it does |
+|---|---|
+| `--list` | Print each template ID with its stage and type. |
+| `--stage`, `--type` | Filter `--list` by stage or by type. |
+| `--template ID` | Template to render. Run `--list` to see the IDs. |
+| `--var key=value` | Fill a `{key}` placeholder. Repeat for each value. A placeholder with no value stays as `{key}`. |
+| `--no-pdf` | Print the Markdown only. |
+| `--out PATH` | PDF path. Default: `output/<template>.pdf`. |
+| `--markdown-out PATH` | Also write the filled Markdown to this file. Not written with `--no-pdf`. |
+| `--png PATH` | Also write a PNG preview of the PDF. Needs `pypdfium2` and `pillow`. |
+| `--no-cover` | Leave out the PDF cover page. |
+| `--title`, `--doc-type`, `--subtitle` | PDF title, document-type label, and cover subtitle. |
+| `--logo PATH` | Logo for the PDF. Default: `assets/logo.png`. |
+| `--meta LABEL=VALUE` | Add a cover chip. Repeat for more. Without it, the chips are `REFERENCE` and `DATE`. |
+| `--watermark TEXT` | Watermark text. Default: `DEMO DRAFT`. Empty text turns it off. |
+| `--footer TEXT` | PDF footer text. |
+
+To render a Markdown file you have already written, use `scripts/render_pdf.py`:
+
+```bash
+python3 scripts/render_pdf.py --markdown artifact.md --out artifact.pdf --logo assets/logo.png --title "Requirements Brief"
+```
 
 ## Brand Notes
 
-Use a direct, concrete, low-hype tone. Present discovery as bounded workflow scoping: repeated workflow, inputs, systems, tools, retrieval sources, decision points, human approvals, risks, exclusions, evaluation examples, logging, monitoring, documentation, support, and handoff. Do not invent proof, regulated-use assurances, legal claims, savings metrics, or client facts.
+Use a direct, concrete, low-hype tone. Present discovery as bounded workflow scoping: repeated workflow, inputs, systems, tools, retrieval sources, decision points, human approvals, risks, exclusions, evaluation examples, logging, monitoring, documentation, support, and handoff. Do not invent proof, regulated-use assurances, legal claims, savings metrics, client facts, or implementation feasibility. These artifacts support fact-finding and scoping; they are not final proposals, contracts, invoices, launch signoffs, or public proof.
+
+## Runtime Permissions
+
+- Requires `python3` and the pinned packages in `requirements.txt` for the selected rendering features.
+- Reads the bundled template catalog and the values passed with `--var`. Writes a PDF to `output/` or the `--out` path unless `--no-pdf` is set. Writes Markdown or PNG files only when `--markdown-out` or `--png` is given, to local paths.
+- Does not require account access, credentials, or background services.
+- PDF rendering needs `reportlab`. PNG previews additionally need `pypdfium2` and `pillow`.
 
 ## Network Boundary
 
-This skill is local-only. It does not include outbound network helpers, callbacks, or any helper that posts discovery run metadata to an external service.
+Generation is local-only. The scripts do not include outbound network helpers or callbacks and do not post discovery run metadata to an external service. Installing dependencies may contact package indexes.
 
 ## License
 

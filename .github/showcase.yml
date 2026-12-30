@@ -1,2 +1,5 @@
 for: CompleteTech-Skills/agentic-discovery-skill
 subtitle: Intake, workflow maps, readiness and requirements PDFs
+chips:
+  key: ["Branded PDF"]
+  attrs: ["Python 3", "Local only", "CLI"]
